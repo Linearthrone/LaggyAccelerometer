@@ -1,0 +1,68 @@
+# NetLag example rules — edit device IPs to match your consoles.
+
+interface: null  # Linux only, e.g. eth0
+
+web_host: 127.0.0.1
+web_port: 8765
+
+default_profile:
+  delay_ms: 0
+  jitter_ms: 0
+  loss_percent: 0
+
+rules:
+  - name: Xbox Series X
+    devices:
+      - 192.168.1.50/32
+    ports:
+      - 3074   # Xbox Live primary
+      - 3075
+      - 3544   # Teredo
+    protocol: udp
+    direction: both
+    delay_ms: 80
+    jitter_ms: 25
+    loss_percent: 1.5
+    enabled: true
+
+  - name: PlayStation 5
+    devices:
+      - 192.168.1.51/32
+    ports:
+      - 3478   # STUN
+      - 3479
+      - 3480
+      - 3658   # Remote play / game traffic
+    protocol: udp
+    direction: both
+    delay_ms: 100
+    jitter_ms: 30
+    loss_percent: 2.0
+    enabled: true
+
+  - name: Nintendo Switch
+    devices:
+      - 192.168.1.52/32
+    ports:
+      - 1
+      - 3
+      - 9
+      - 443
+      - 6667
+    protocol: any
+    direction: both
+    delay_ms: 60
+    jitter_ms: 20
+    loss_percent: 0.5
+    enabled: false
+
+  - name: High-loss soak test
+    devices:
+      - 192.168.1.0/24
+    ports: []
+    protocol: any
+    direction: both
+    delay_ms: 150
+    jitter_ms: 50
+    loss_percent: 8
+    enabled: false
